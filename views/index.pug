@@ -1,0 +1,35 @@
+html
+    head
+        title My Website
+        script(src="https://cdn.socket.io/4.8.3/socket.io.min.js" integrity="sha384-kzavj5fiMwLKzzD1f8S7TeoVIEi7uKHvbTA3ueZkrzYq75pNQUiUi6Dy98Q3fxb0" crossorigin="anonymous")
+    body
+        header
+            h1 Welcome to My Website
+
+        form#form
+            input#input(type="text" autocomplete="off")
+            button(type="submit") Send
+
+        script.
+            const socket =  io();
+
+            socket.on('connect', () => {
+                console.log('Connected to server');
+            });
+
+            let form = document.getElementById('form');
+            let input = document.getElementById('input');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (input.value) {
+                    socket.emit('chat message', input.value);
+                    input.value = '';
+                }
+            });
+
+            socket.on('chat message', function(msg) {
+                let item = document.createElement('li');
+                item.textContent = msg;
+                document.body.appendChild(item);
+            });
